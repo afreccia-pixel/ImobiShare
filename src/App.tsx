@@ -341,6 +341,7 @@ export default function App() {
   });
 
   const [selectionBroker, setSelectionBroker] = useState<Corretor | null>(null);
+  const selectionWhatsapp = (selectionBroker?.whatsapp || selectionBroker?.telefone || '').replace(/\D/g, '');
   const [isLoadingSelection, setIsLoadingSelection] = useState<boolean>(() => {
     const params = new URLSearchParams(window.location.search);
     const path = window.location.pathname;
@@ -933,8 +934,8 @@ export default function App() {
               brokerFound = {
                 id: first.corretorId || 'broker-shared',
                 nome: first.corretorNome || 'Alessandro Freccia',
-                telefone: first.corretorTelefone || '(47) 99111-9910',
-                whatsapp: first.corretorTelefone || '47991119910',
+                telefone: first.corretorTelefone || '',
+                whatsapp: first.corretorTelefone || '',
                 creci: '25490',
                 email: first.corretorEmail || 'afreccia@gmail.com',
                 cidade: first.cidade || 'Balneário Camboriú',
@@ -2454,15 +2455,17 @@ Toque abaixo para ver a seleção completa:
                   </span>
                 </div>
               </div>
-              <a
-                href={`https://wa.me/${(selectionBroker.whatsapp || selectionBroker.telefone || '47991119910').replace(/\D/g, '')}?text=${encodeURIComponent(`Olá ${(selectionBroker.nome || 'Corretor').split(' ')[0]}, vi a seleção de imóveis que você me enviou e gostaria de tirar algumas dúvidas.`)}`}
-                target="_blank"
-                rel="noreferrer"
-                className="flex-shrink-0 flex items-center gap-1.5 px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-all shadow-2xs active:scale-95 cursor-pointer"
-              >
-                <MessageCircle size={14} />
-                <span>WhatsApp</span>
-              </a>
+              {selectionWhatsapp && (
+                <a
+                  href={`https://wa.me/${selectionWhatsapp}?text=${encodeURIComponent(`Olá ${(selectionBroker.nome || 'Corretor').split(' ')[0]}, vi a seleção de imóveis que você me enviou e gostaria de tirar algumas dúvidas.`)}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex-shrink-0 flex items-center gap-1.5 px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-all shadow-2xs active:scale-95 cursor-pointer"
+                >
+                  <MessageCircle size={14} />
+                  <span>WhatsApp</span>
+                </a>
+              )}
             </div>
           )}
 
