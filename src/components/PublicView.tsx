@@ -81,8 +81,8 @@ export function PublicView({ imovel, activeCorretor, onExit }: PublicViewProps) 
   const broker: Corretor = resolvedBroker || activeCorretor || {
     id: imovel.corretorId || 'broker-responsavel',
     nome: imovel.corretorNome || 'Alessandro Freccia',
-    telefone: imovel.corretorTelefone || '(47) 99111-9910',
-    whatsapp: imovel.corretorTelefone || '47991119910',
+    telefone: imovel.corretorTelefone || '',
+    whatsapp: imovel.corretorTelefone || '',
     creci: '25490',
     email: imovel.corretorEmail || 'afreccia@gmail.com',
     cidade: imovel.cidade || 'Balneário Camboriú',
@@ -130,8 +130,8 @@ export function PublicView({ imovel, activeCorretor, onExit }: PublicViewProps) 
     }).format(value);
   };
 
-  const rawPhone = broker.telefone || '(47) 99111-9910';
-  const rawWhatsapp = broker.whatsapp || broker.telefone || '47991119910';
+  const rawPhone = broker.telefone || '';
+  const rawWhatsapp = broker.whatsapp || broker.telefone || '';
   const cleanPhone = rawPhone.replace(/\D/g, '');
   const cleanWhatsapp = rawWhatsapp.replace(/\D/g, '');
 
@@ -395,22 +395,26 @@ export function PublicView({ imovel, activeCorretor, onExit }: PublicViewProps) 
 
             {/* Action buttons under broker info */}
             <div className="grid grid-cols-2 gap-2 pt-0.5">
-              <a
-                href={`tel:${cleanPhone}`}
-                className="flex items-center justify-center gap-1.5 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition-all border border-slate-200/80 active:scale-95 cursor-pointer"
-                title="Ligar para o corretor"
-              >
-                <Phone size={13} className="text-[#003366]" />
-                <span>Ligar</span>
-              </a>
-              <button
-                onClick={handleWhatsAppClick}
-                className="flex items-center justify-center gap-1.5 px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-all shadow-2xs active:scale-95 cursor-pointer"
-                title="Enviar WhatsApp ao corretor"
-              >
-                <MessageCircle size={13} />
-                <span>WhatsApp</span>
-              </button>
+              {cleanPhone && (
+                <a
+                  href={`tel:${cleanPhone}`}
+                  className="flex items-center justify-center gap-1.5 px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl transition-all border border-slate-200/80 active:scale-95 cursor-pointer"
+                  title="Ligar para o corretor"
+                >
+                  <Phone size={13} className="text-[#003366]" />
+                  <span>Ligar</span>
+                </a>
+              )}
+              {cleanWhatsapp && (
+                <button
+                  onClick={handleWhatsAppClick}
+                  className="flex items-center justify-center gap-1.5 px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl transition-all shadow-2xs active:scale-95 cursor-pointer"
+                  title="Enviar WhatsApp ao corretor"
+                >
+                  <MessageCircle size={13} />
+                  <span>WhatsApp</span>
+                </button>
+              )}
             </div>
           </div>
         </div>
